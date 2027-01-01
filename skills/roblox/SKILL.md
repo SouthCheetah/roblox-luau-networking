@@ -16,10 +16,10 @@ Production Roblox Luau server engineering enforcing `--!strict` typing, server-a
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-roblox.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/roblox/scripts/check-roblox.mjs --json || node "$HOME/.agents/skills/roblox/scripts/check-roblox.mjs" --json || node "%USERPROFILE%/.agents/skills/roblox/scripts/check-roblox.mjs" --json || node .claude/skills/roblox/scripts/check-roblox.mjs --json || node .cursor/skills/roblox/scripts/check-roblox.mjs --json
+node .agents/skills/roblox/scripts/check-roblox.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/roblox/scripts/check-roblox.mjs`, `.claude/skills/roblox/scripts/check-roblox.mjs`, `.cursor/skills/roblox/scripts/check-roblox.mjs` and global `-g` installs at `~/.agents/skills/roblox/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/roblox/scripts/check-roblox.mjs --json` or `node .cursor/skills/roblox/scripts/check-roblox.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-roblox.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
