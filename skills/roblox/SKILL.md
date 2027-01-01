@@ -4,7 +4,7 @@ description: "Production Roblox Luau server engineering enforcing `--!strict` ty
 license: MIT
 metadata:
   category: "Game Development & Luau"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # Roblox
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Validating `RemoteEvent.OnServerEvent` arguments against runtime type, NaN, range, and rate-limit exploits
 - Persisting player inventories safely with `DataStoreService:UpdateAsync`, session locks, and `game:BindToClose`
 - Preventing currency duplication bugs, memory leaks on `PlayerRemoving`, and DataStore request-budget throttling
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-roblox.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/roblox/scripts/check-roblox.mjs --json || node .claude/skills/roblox/scripts/check-roblox.mjs --json || node .cursor/skills/roblox/scripts/check-roblox.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/roblox/scripts/check-roblox.mjs`, `.claude/skills/roblox/scripts/check-roblox.mjs`, or `.cursor/skills/roblox/scripts/check-roblox.mjs`.)*
 
 ## Architecture & Implementation Rules
 

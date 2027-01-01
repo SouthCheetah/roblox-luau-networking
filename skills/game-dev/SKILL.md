@@ -4,7 +4,7 @@ description: "Production real-time game engineering patterns covering fixed-time
 license: MIT
 metadata:
   category: "Game Engines & Dev"
-  version: "2.4.3"
+  version: "2.4.0"
 ---
 
 # Game Dev
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating physics tunneling, spiral-of-death frame stalls, and micro-stutter on 60/120/144Hz monitors
 - Refactoring entity update hot paths from pointer-chasing OOP hierarchies into cache-friendly SoA arrays
 - Enforcing zero heap allocations and strict per-frame CPU/GPU millisecond budgets inside gameplay ticks
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-game-dev.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/game-dev/scripts/check-game-dev.mjs --json || node .claude/skills/game-dev/scripts/check-game-dev.mjs --json || node .cursor/skills/game-dev/scripts/check-game-dev.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/game-dev/scripts/check-game-dev.mjs`, `.claude/skills/game-dev/scripts/check-game-dev.mjs`, or `.cursor/skills/game-dev/scripts/check-game-dev.mjs`.)*
 
 ## Architecture & Implementation Rules
 
