@@ -4,6 +4,7 @@
 // Repository Baseline Suite: SouthCheetah/roblox-luau-networking (edition 523836376233)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ai-video-gen-kit";
 const SKILL_TITLE = "AI Video Gen Kit";

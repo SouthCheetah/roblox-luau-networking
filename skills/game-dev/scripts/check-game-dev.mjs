@@ -4,6 +4,7 @@
 // Repository Baseline Suite: SouthCheetah/roblox-luau-networking (edition 8e5bf681748d)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "game-dev";
 const SKILL_TITLE = "Game Dev";

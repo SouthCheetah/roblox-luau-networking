@@ -4,6 +4,7 @@
 // Repository Baseline Suite: SouthCheetah/roblox-luau-networking (edition 4166bfaf1865)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "animation";
 const SKILL_TITLE = "Animation";

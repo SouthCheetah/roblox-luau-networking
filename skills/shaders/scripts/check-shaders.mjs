@@ -4,6 +4,7 @@
 // Repository Baseline Suite: SouthCheetah/roblox-luau-networking (edition ffafeb2175be)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "shaders";
 const SKILL_TITLE = "Shaders";

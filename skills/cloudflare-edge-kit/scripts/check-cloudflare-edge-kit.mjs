@@ -4,6 +4,7 @@
 // Repository Baseline Suite: SouthCheetah/roblox-luau-networking (edition b568079b78da)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cloudflare-edge-kit";
 const SKILL_TITLE = "Cloudflare Edge Kit";
