@@ -4,7 +4,7 @@ description: "Production real-time game engineering patterns covering fixed-time
 license: MIT
 metadata:
   category: "Game Engines & Dev"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Game Dev

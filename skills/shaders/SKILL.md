@@ -4,7 +4,7 @@ description: "Production GPU fragment shader authoring in GLSL/HLSL covering ene
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Shaders

@@ -4,7 +4,7 @@ description: "Production Roblox Luau server engineering enforcing `--!strict` ty
 license: MIT
 metadata:
   category: "Game Development & Luau"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Roblox
