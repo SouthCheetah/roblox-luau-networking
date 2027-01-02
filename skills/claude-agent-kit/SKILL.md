@@ -9,7 +9,7 @@ metadata:
 
 # Claude Agent Kit
 
-Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and tokens/iteration circuit breakers.
+Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral prompt caching, strict tool allowlists, and token/iteration circuit breakers.
 
 ## Quick Start
 
@@ -30,8 +30,8 @@ node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json
 Apply this skill when working on tasks involving:
 
 - Implementing autonomous multi-turn Claude agent loops with typed `tool_use` dispatch and `tool_result` correlation
-- Reducing input tokens latency and cost using `cache_control: { type: 'ephemeral' }` on system prompts and tool schemas
-- Enforcing hard `maxTurns`, cumulative tokens budgets, and per-tool timeouts to stop runaway agent loops
+- Reducing input token latency and cost using `cache_control: { type: 'ephemeral' }` on system prompts and tool schemas
+- Enforcing hard `maxTurns`, cumulative token budgets, and per-tool timeouts to stop runaway agent loops
 - Gating destructive tool calls behind explicit allowlists and structured error returns (`is_error: true`)
 
 ## Architecture & Implementation Rules
@@ -87,7 +87,7 @@ export async function runClaudeAgentLoop(opts: AgentRunOptions) {
       { signal: opts.signal },
     );
     totalTokens += response.usage.input_tokens + response.usage.output_tokens;
-    if (totalTokens > opts.maxTotalTokens) throw new Error(`tokens budget exceeded: ${totalTokens}`);
+    if (totalTokens > opts.maxTotalTokens) throw new Error(`Token budget exceeded: ${totalTokens}`);
     messages.push({ role: "assistant", content: response.content });
 
     const calls = response.content.filter((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");

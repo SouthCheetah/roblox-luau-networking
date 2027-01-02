@@ -61,10 +61,10 @@ interface QuotaVerdict {
   readonly retryAfterSeconds: number;
 }
 
-async function verifyHmacSignature(message: string, sigHex: string, secrets: string): Promise<boolean> {
+async function verifyHmacSignature(message: string, sigHex: string, secret: string): Promise<boolean> {
   if (!/^[0-9a-f]{64}$/i.test(sigHex)) return false;
   const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode(secrets), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
   const sigBytes = new Uint8Array(sigHex.match(/.{2}/g)!.map((b) => parseInt(b, 16)));
   return crypto.subtle.verify("HMAC", key, sigBytes, enc.encode(message));
 }

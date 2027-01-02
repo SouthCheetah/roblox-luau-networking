@@ -41,9 +41,9 @@ Apply this skill when working on tasks involving:
 - Derive per-shot RNG seeds deterministically from `SHA-256(project_seed + shot_id)` so re-rendering shot 4 never shifts latent noise trajectories on shots 1 through 3.
 - Carry explicit visual continuity tokens (subject wardrobe, lens focal length, lighting temperature) and optional last-frame conditioning paths across sequential shots to prevent character drift.
 
-### 2. VRAM Isolation, Safe proc_runner Assembly & Atomic Delivery
+### 2. VRAM Isolation, Safe Subprocess Assembly & Atomic Delivery
 - Wrap every backend inference call in `torch.inference_mode()`, release intermediate latent tensors immediately after exporting each clip, and flush CUDA cache between shots.
-- Invoke `ffmpeg` strictly via argument-list `proc_runner.run(..., shell=False, check=True)` using a generated concat manifest rather than interpolating user clip paths into shell strings.
+- Invoke `ffmpeg` strictly via argument-list `subprocess.run(..., shell=False, check=True)` using a generated concat manifest rather than interpolating user clip paths into shell strings.
 - Write the final stitched MP4 (`libx264`, `-pix_fmt yuv420p`, `-movflags +faststart`) to a temporary sibling path and promote via `os.replace()` so downstream players never read partial files.
 
 ### 3. Reference Pattern (`src/video_kit/multi_backend_pipeline.py`)
@@ -55,7 +55,7 @@ from dataclasses import dataclass
 import hashlib
 import os
 from pathlib import Path
-import proc_runner
+import subprocess
 from typing import Protocol
 
 
@@ -103,7 +103,7 @@ def assemble_storyboard(
     concat_list.write_text("\n".join(f"file '{c.resolve().as_posix()}'" for c in clips) + "\n", encoding="utf-8")
     tmp_out = final_mp4.with_suffix(".tmp.mp4")
     try:
-        proc_runner.run(
+        subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
              "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp_out)],
             check=True, capture_output=True, timeout=300,
