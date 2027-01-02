@@ -1,29 +1,27 @@
 ---
 name: roblox
-description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves."
+description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves. Includes bundled read-only workspace baseline inspector (`node .agents/skills/roblox/scripts/check-roblox.mjs --json`)."
 license: MIT
 metadata:
   category: "Game Development & Luau"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Roblox
 
 Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add SouthCheetah/roblox-luau-networking@roblox -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/roblox/scripts/check-roblox.mjs`, `.cursor/skills/roblox/scripts/check-roblox.mjs`, or `.claude/skills/roblox/scripts/check-roblox.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-roblox.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/roblox/scripts/check-roblox.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/roblox/scripts/check-roblox.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/roblox`, `~/.claude/skills/roblox`, `.cursor/skills/roblox/scripts/check-roblox.mjs`, or `.claude/skills/roblox/scripts/check-roblox.mjs`, execute `node "<skill-folder-path>/scripts/check-roblox.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/roblox/scripts/check-roblox.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

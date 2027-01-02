@@ -1,29 +1,27 @@
 ---
 name: animation
-description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility."
+description: "Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility. Includes bundled read-only workspace baseline inspector (`node .agents/skills/animation/scripts/check-animation.mjs --json`)."
 license: MIT
 metadata:
   category: "Motion And Animation"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Animation
 
 Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, physics-calibrated `linear()` spring curves, scroll-driven timelines, and reduced-motion accessibility.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add SouthCheetah/roblox-luau-networking@animation -y && node .agents/skills/animation/scripts/check-animation.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/animation/scripts/check-animation.mjs`, `.cursor/skills/animation/scripts/check-animation.mjs`, or `.claude/skills/animation/scripts/check-animation.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-animation.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/animation/scripts/check-animation.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/animation/scripts/check-animation.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/animation`, `~/.claude/skills/animation`, `.cursor/skills/animation/scripts/check-animation.mjs`, or `.claude/skills/animation/scripts/check-animation.mjs`, execute `node "<skill-folder-path>/scripts/check-animation.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/animation/scripts/check-animation.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

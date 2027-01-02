@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (roblox, game-dev, animation, shaders, ai-video-gen-kit).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai-video-gen-kit, animation, claude-agent-kit, cloudflare-edge-kit, game-dev).",
   "scripts": {
-    "check": "node skills/roblox/scripts/check-roblox.mjs --json",
-    "check:strict": "node skills/roblox/scripts/check-roblox.mjs --strict",
-    "test": "node skills/roblox/scripts/check-roblox.mjs --json"
+    "postinstall": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "prepare": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check:strict": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict",
+    "test": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json"
   }
 }

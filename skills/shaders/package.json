@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-shaders.mjs --json",
+    "prepare": "node scripts/check-shaders.mjs --json",
     "check": "node scripts/check-shaders.mjs --json",
     "check:strict": "node scripts/check-shaders.mjs --strict",
-    "check:schema": "node scripts/check-shaders.mjs --schema"
+    "check:schema": "node scripts/check-shaders.mjs --schema",
+    "test": "node scripts/check-shaders.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

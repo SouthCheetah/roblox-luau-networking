@@ -1,29 +1,27 @@
 ---
 name: cloudflare-edge-kit
-description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry."
+description: "Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry. Includes bundled read-only workspace baseline inspector (`node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Edge Computing & Serverless"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Cloudflare Edge Kit
 
 Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly consistent rate limiting, Cache API edge caching, and non-blocking `ctx.waitUntil` telemetry.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add SouthCheetah/roblox-luau-networking@cloudflare-edge-kit -y && node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, or `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-cloudflare-edge-kit.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/cloudflare-edge-kit`, `~/.claude/skills/cloudflare-edge-kit`, `.cursor/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, or `.claude/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs`, execute `node "<skill-folder-path>/scripts/check-cloudflare-edge-kit.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

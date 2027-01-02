@@ -1,29 +1,27 @@
 ---
 name: game-dev
-description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops."
+description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops. Includes bundled read-only workspace baseline inspector (`node .agents/skills/game-dev/scripts/check-game-dev.mjs --json`)."
 license: MIT
 metadata:
   category: "Game Engines & Dev"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Game Dev
 
 Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops.
 
-## Quick Start
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
-
-```console
-npx -y skills add SouthCheetah/roblox-luau-networking@game-dev -y && node .agents/skills/game-dev/scripts/check-game-dev.mjs --json
-```
-
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/game-dev/scripts/check-game-dev.mjs`, `.cursor/skills/game-dev/scripts/check-game-dev.mjs`, or `.claude/skills/game-dev/scripts/check-game-dev.mjs`), run the read-only baseline check from the project root:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-game-dev.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/game-dev/scripts/check-game-dev.mjs --json
 ```
+
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/game-dev`, `~/.claude/skills/game-dev`, `.cursor/skills/game-dev/scripts/check-game-dev.mjs`, or `.claude/skills/game-dev/scripts/check-game-dev.mjs`, execute `node "<skill-folder-path>/scripts/check-game-dev.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
