@@ -155,27 +155,27 @@ class FixedTimestepClock {
 
 ## Game Dev Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Game Dev modules, use the bundled read-only workspace inspector to inspect `CMakeLists.txt`, `CMakePresets.json`, `.clang-tidy`, target `*.hpp, *.cpp, *.h` files, and Game Dev architectural gates (`monotonicSteadyClockAndFixedDt`, `soaPreallocatedSpanBuffers`, `renderAlphaInterpolation`, `noSystemClockOrPerTickNewHygiene`) before modifying files:
+When implementing, refactoring, or auditing Game Dev modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `CMakeLists.txt`, `CMakePresets.json`, `.clang-tidy`, target `*.hpp, *.cpp, *.h` files, and Game Dev architectural gates (`monotonicSteadyClockAndFixedDt`, `soaPreallocatedSpanBuffers`, `renderAlphaInterpolation`, `noSystemClockOrPerTickNewHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/game-dev/scripts/check-game-dev.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/game-dev` or `.claude/skills/game-dev`, run the corresponding `scripts/check-game-dev.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/game-dev`, `.claude/skills/game-dev`, `.windsurf/skills/game-dev`, or `skills/game-dev`, replace `.agents/skills/game-dev` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cmakeCpp20EngineConfigReady`, `targetFilesFound`, `monotonicSteadyClockAndFixedDt`, `soaPreallocatedSpanBuffers`, `renderAlphaInterpolation`, `noSystemClockOrPerTickNewHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cmakeCpp20EngineConfigReady`, `targetFilesFound`, `monotonicSteadyClockAndFixedDt`, `soaPreallocatedSpanBuffers`, `renderAlphaInterpolation`, `noSystemClockOrPerTickNewHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cmakeCpp20EngineConfigReady`, `targetFilesFound`, `monotonicSteadyClockAndFixedDt`, `soaPreallocatedSpanBuffers`, `renderAlphaInterpolation`, or `noSystemClockOrPerTickNewHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Game Dev manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect simulation tick timing, entity buffer layouts, allocation hot spots, and compiler warning flags (`-Wall -Wextra -Werror` / `/W4`) before editing. Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect simulation tick timing, entity buffer layouts, allocation hot spots, and compiler warning flags (`-Wall -Wextra -Werror` / `/W4`) before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/game-dev/scripts/check-game-dev.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

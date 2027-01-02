@@ -117,27 +117,27 @@ def assemble_storyboard(
 
 ## AI Video Gen Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing AI Video Gen Kit modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and AI Video Gen Kit architectural gates (`shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`) before modifying files:
+When implementing, refactoring, or auditing AI Video Gen Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and AI Video Gen Kit architectural gates (`shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/ai-video-gen-kit` or `.claude/skills/ai-video-gen-kit`, run the corresponding `scripts/check-ai-video-gen-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/ai-video-gen-kit`, `.claude/skills/ai-video-gen-kit`, `.windsurf/skills/ai-video-gen-kit`, or `skills/ai-video-gen-kit`, replace `.agents/skills/ai-video-gen-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, `noShellTrueInVideoKitConcatHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `videoKitPyprojectReady`, `targetFilesFound`, `shotSpecMod16And4kPlus1Validation`, `deterministicSha256ShotSeedDerivation`, `ffmpegConcatYuv420pFaststartAtomicReplace`, or `noShellTrueInVideoKitConcatHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved AI Video Gen Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit storyboard `ShotSpec` dimensions, latent frame-stride alignment, backend VRAM budgets, and FFmpeg mastering flags before dispatching GPU renders. Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit storyboard `ShotSpec` dimensions, latent frame-stride alignment, backend VRAM budgets, and FFmpeg mastering flags before dispatching GPU renders.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
