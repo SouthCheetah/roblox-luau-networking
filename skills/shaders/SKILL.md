@@ -1,6 +1,6 @@
 ---
 name: shaders
-description: "Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`dFdy` geometric specular anti-aliasing, NaN-safe denominators, and low-divergence math."
+description: "Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`dFdy` geometric specular anti-aliasing, NaN-safe denominators, and low-divergence math (run `node .agents/skills/shaders/scripts/check-shaders.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web 3d And Shaders"

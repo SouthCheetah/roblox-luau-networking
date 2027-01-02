@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops."
+description: "Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clamping, decoupled render interpolation, and zero-allocation hot loops (run `node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Game Engines & Dev"

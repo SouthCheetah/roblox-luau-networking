@@ -1,6 +1,6 @@
 ---
 name: roblox
-description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves."
+description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves (run `node .agents/skills/roblox/scripts/check-roblox.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Game Development & Luau"

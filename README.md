@@ -7,32 +7,32 @@
 
 Production-ready AI coding agent skills for **Roblox Luau Networking** (`roblox`, `game-dev`, `animation`, `shaders`, `ai-video-gen-kit`, `claude-agent-kit`, `cloudflare-edge-kit`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add SouthCheetah/roblox-luau-networking@roblox
+npx -y skills add SouthCheetah/roblox-luau-networking@roblox -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add SouthCheetah/roblox-luau-networking
-npx skills add SouthCheetah/roblox-luau-networking --skill roblox --skill game-dev
+npx -y skills add SouthCheetah/roblox-luau-networking -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json
+npx -y skills add SouthCheetah/roblox-luau-networking --skill roblox --skill game-dev -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json
 ```
 
 ## Included Skills (7)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`roblox`](./skills/roblox/SKILL.md)** | Game Development & Luau | [`check-roblox.mjs`](./skills/roblox/scripts/check-roblox.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@roblox` | Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validati... |
-| 2 | **[`game-dev`](./skills/game-dev/SKILL.md)** | Game Engines & Dev | [`check-game-dev.mjs`](./skills/game-dev/scripts/check-game-dev.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@game-dev` | Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clampi... |
-| 3 | **[`animation`](./skills/animation/SKILL.md)** | Motion And Animation | [`check-animation.mjs`](./skills/animation/scripts/check-animation.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@animation` | Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, ... |
-| 4 | **[`shaders`](./skills/shaders/SKILL.md)** | Web 3d And Shaders | [`check-shaders.mjs`](./skills/shaders/scripts/check-shaders.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@shaders` | Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`d... |
-| 5 | **[`ai-video-gen-kit`](./skills/ai-video-gen-kit/SKILL.md)** | AI Video Generation | [`check-ai-video-gen-kit.mjs`](./skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@ai-video-gen-kit` | Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V ad... |
-| 6 | **[`claude-agent-kit`](./skills/claude-agent-kit/SKILL.md)** | AI Agents & Tool Use | [`check-claude-agent-kit.mjs`](./skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@claude-agent-kit` | Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral pr... |
-| 7 | **[`cloudflare-edge-kit`](./skills/cloudflare-edge-kit/SKILL.md)** | Edge Computing & Serverless | [`check-cloudflare-edge-kit.mjs`](./skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs) | `npx skills add SouthCheetah/roblox-luau-networking@cloudflare-edge-kit` | Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly cons... |
+| 1 | **[`roblox`](./skills/roblox/SKILL.md)** | Game Development & Luau | [`check-roblox.mjs`](./skills/roblox/scripts/check-roblox.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@roblox -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json` | Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validati... |
+| 2 | **[`game-dev`](./skills/game-dev/SKILL.md)** | Game Engines & Dev | [`check-game-dev.mjs`](./skills/game-dev/scripts/check-game-dev.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@game-dev -y && node .agents/skills/game-dev/scripts/check-game-dev.mjs --json` | Production real-time game engineering patterns covering fixed-timestep physics accumulators, spiral-of-death clampi... |
+| 3 | **[`animation`](./skills/animation/SKILL.md)** | Motion And Animation | [`check-animation.mjs`](./skills/animation/scripts/check-animation.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@animation -y && node .agents/skills/animation/scripts/check-animation.mjs --json` | Production UI and motion-graphics animation engineering enforcing compositor-only `transform`/`opacity` keyframes, ... |
+| 4 | **[`shaders`](./skills/shaders/SKILL.md)** | Web 3d And Shaders | [`check-shaders.mjs`](./skills/shaders/scripts/check-shaders.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@shaders -y && node .agents/skills/shaders/scripts/check-shaders.mjs --json` | Production GPU fragment shader authoring in GLSL/HLSL covering energy-conserving Cook-Torrance GGX BRDFs, `dFdx`/`d... |
+| 5 | **[`ai-video-gen-kit`](./skills/ai-video-gen-kit/SKILL.md)** | AI Video Generation | [`check-ai-video-gen-kit.mjs`](./skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@ai-video-gen-kit -y && node .agents/skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json` | Production AI video generation kit orchestrating multi-shot diffusion storyboards across Wan, CogVideoX, and I2V ad... |
+| 6 | **[`claude-agent-kit`](./skills/claude-agent-kit/SKILL.md)** | AI Agents & Tool Use | [`check-claude-agent-kit.mjs`](./skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@claude-agent-kit -y && node .agents/skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json` | Production Claude agent engineering kit implementing bounded `tool_use`/`tool_result` execution loops, ephemeral pr... |
+| 7 | **[`cloudflare-edge-kit`](./skills/cloudflare-edge-kit/SKILL.md)** | Edge Computing & Serverless | [`check-cloudflare-edge-kit.mjs`](./skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs) | `npx -y skills add SouthCheetah/roblox-luau-networking@cloudflare-edge-kit -y && node .agents/skills/cloudflare-edge-kit/scripts/check-cloudflare-edge-kit.mjs --json` | Production Cloudflare Workers edge kit combining Web Crypto HMAC request verification, Durable Object strongly cons... |
 
 ## Workspace Diagnostics
 
