@@ -1,6 +1,6 @@
 ---
 name: roblox
-description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves (run `node .agents/skills/roblox/scripts/check-roblox.mjs --json` first to inspect workspace baseline)"
+description: "Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves."
 license: MIT
 metadata:
   category: "Game Development & Luau"
@@ -11,15 +11,19 @@ metadata:
 
 Production Roblox Luau server engineering enforcing `--!strict` typing, server-authoritative `RemoteEvent` validation, per-player rate limiting, and atomic `DataStoreService:UpdateAsync` saves.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-roblox.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add SouthCheetah/roblox-luau-networking@roblox -y && node .agents/skills/roblox/scripts/check-roblox.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/roblox/scripts/check-roblox.mjs`, `.cursor/skills/roblox/scripts/check-roblox.mjs`, or `.claude/skills/roblox/scripts/check-roblox.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/roblox/scripts/check-roblox.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/roblox/scripts/check-roblox.mjs --json` or `node .cursor/skills/roblox/scripts/check-roblox.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-roblox.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
